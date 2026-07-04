@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie - ANDESAPS-MAC</title>
+
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:0;}
+header{background:#0b5e2b;color:white;text-align:center;padding:30px;}
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:30px;
+}
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+footer{
+background:#0b5e2b;
+color:white;
+text-align:center;
+padding:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Galerie ANDESAPS-MAC</h1>
+<p>Photos et activités</p>
+</header>
+
+<div class="gallery">
+
+<img src="images/photo1.jpg">
+<img src="images/photo2.jpg">
+<img src="images/photo3.jpg">
+<img src="images/photo4.jpg">
+<img src="images/photo5.jpg">
+<img src="images/photo6.jpg">
+
+</div>
+
+<footer>
+ANDESAPS-MAC
+</footer>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+</html>

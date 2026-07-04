@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ANDESAPS-MAC Control Center</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f4f4f4;
+}
+
+.header{
+    background:linear-gradient(90deg, green, white, blue);
+    text-align:center;
+    padding:20px;
+    font-weight:bold;
+}
+
+.container{
+    padding:20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:10px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    border-left:5px solid green;
+    box-shadow:0 0 5px #ccc;
+}
+
+.big{
+    font-size:22px;
+    color:green;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🏛️ ANDESAPS-MAC NGO CONTROL CENTER
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>👤 Members</h3>
+<div class="big" id="members">0</div>
+</div>
+
+<div class="card">
+<h3>💰 Donations</h3>
+<div class="big" id="donations">0 USD</div>
+</div>
+
+<div class="card">
+<h3>📢 News</h3>
+<div class="big" id="news">0</div>
+</div>
+
+<div class="card">
+<h3>📚 Documents</h3>
+<div class="big" id="docs">0</div>
+</div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHORA4lLwHGF4Zd4plINfiplTq0LxnpHc",
+  authDomain: "andesapsmac.firebaseapp.com",
+  projectId: "andesapsmac",
+  storageBucket: "andesapsmac.appspot.com",
+  messagingSenderId: "67236035585",
+  appId: "1:67236035585:web:1fadf1181eb38a970d1400"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadData(){
+
+    let members = await getDocs(collection(db, "members"));
+    let donations = await getDocs(collection(db, "donations"));
+    let news = await getDocs(collection(db, "news"));
+    let docs = await getDocs(collection(db, "documents"));
+
+    document.getElementById("members").innerText = members.size;
+    document.getElementById("donations").innerText = donations.size + " USD";
+    document.getElementById("news").innerText = news.size;
+    document.getElementById("docs").innerText = docs.size;
+}
+
+loadData();
+</script>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+</html>

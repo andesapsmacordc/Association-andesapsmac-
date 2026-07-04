@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>ANDESAPS-MAC Dashboard</title>
+
+<link rel="stylesheet" href="css/admin.css">
+
+</head>
+<script type="module">
+import { auth } from "./firebase-config.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.href = "admin.html";
+  }
+});
+</script>
+<body>
+
+<div class="sidebar">
+
+<h2>ANDESAPS-MAC</h2>
+
+<a href="#">🏠 Dashboard</a>
+
+<a href="members.html">👥 Membres</a>
+
+<a href="projects.html">🌱 Projets</a>
+
+<a href="donations.html">💰 Donations</a>
+
+<a href="news.html">📰 Actualités</a>
+
+<a href="settings.html">⚙ Paramètres</a>
+
+<a href="../index.html">🌍 Website</a>
+
+</div>
+
+<div class="content">
+
+<h1>Bienvenue Administrateur</h1>
+
+<div class="cards">
+
+<div class="card">
+<h2>0</h2>
+<p>Membres</p>
+</div>
+
+<div class="card">
+<h2>0</h2>
+<p>Projets</p>
+</div>
+
+<div class="card">
+<h2>0 $</h2>
+<p>Dons</p>
+</div>
+
+<div class="card">
+<h2>0</h2>
+<p>Actualités</p>
+</div>
+
+</div>
+
+<h2 style="margin-top:40px;">
+Tableau de Bord
+</h2>
+
+<p>
+Bienvenue dans le système officiel de gestion de
+<b>ANDESAPS-MAC</b>.
+Depuis cet espace vous pourrez gérer les membres,
+les projets, les dons, les actualités et les documents officiels.
+</p>
+
+</div>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+
+</html>
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin | ANDESAPS-MAC</title><style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+background:#f5f5f5;
+}
+
+.sidebar{
+
+width:260px;
+height:100vh;
+background:#0B5D1E;
+color:white;
+padding:20px;
+position:fixed;
+
+}
+
+.sidebar h2{
+
+text-align:center;
+margin-bottom:30px;
+
+}
+
+.sidebar a{
+
+display:block;
+color:white;
+text-decoration:none;
+padding:12px;
+margin:8px 0;
+border-radius:6px;
+
+}
+
+.sidebar a:hover{
+
+background:#1C8C39;
+
+}
+
+.main{
+
+margin-left:260px;
+padding:30px;
+width:100%;
+
+}
+
+.card{
+
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+box-shadow:0 2px 8px rgba(0,0,0,.2);
+
+}
+
+</style></head><body><div class="sidebar"><h2>ANDESAPS-MAC</h2><a href="#">🏠 Tableau de bord</a>
+
+<a href="#">👥 Membres</a>
+
+<a href="cards.html">🪪 Cartes de service</a>
+
+<a href="#">📄 Documents</a>
+
+<a href="#">💰 Dons</a>
+
+<a href="#">📰 Actualités</a>
+
+<a href="#">⚙ Paramètres</a>
+
+<a href="admin.html">🚪 Déconnexion</a>
+
+</div><div class="main"><div class="card"><h2>Bienvenue Administrateur</h2><p>Vous êtes connecté au tableau de bord officiel d'ANDESAPS-MAC.</p></div><div class="card"><h3>Statistiques</h3><p>Nombre des membres : 0</p><p>Cartes de service : 0</p><p>Documents publiés : 0</p><p>Dons reçus : 0 USD</p></div><div class="card"><h3>Actions rapides</h3><p>Depuis ce tableau de bord, vous pourrez bientôt :</p><ul><li>Ajouter un membre</li><li>Créer une carte de service</li><li>Publier un document</li><li>Recevoir les dons</li><li>Gérer les utilisateurs</li></ul></div></div></body></html>

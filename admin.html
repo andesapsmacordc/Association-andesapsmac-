@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Control Panel - ANDESAPS-MAC PRO</title>
+
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="main">
+
+<header>
+<h1>Admin Control Panel</h1>
+<p>Système de gestion complet</p>
+</header>
+
+<!-- QUICK STATS -->
+<div class="cards">
+
+<div class="card">
+<h2 id="usersCount">0</h2>
+<p>Utilisateurs</p>
+</div>
+
+<div class="card">
+<h2 id="systemLogs">0</h2>
+<p>Logs Système</p>
+</div>
+
+<div class="card">
+<h2 id="activeRoles">0</h2>
+<p>Rôles Actifs</p>
+</div>
+
+<div class="card">
+<h2 id="securityLevel">HIGH</h2>
+<p>Sécurité</p>
+</div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="content">
+
+<h2>Actions Admin</h2>
+
+<button onclick="location.href='members.html'">👥 Gérer Membres</button>
+<button onclick="location.href='donations.html'">💰 Donations</button>
+<button onclick="location.href='reports.html'">📊 Rapports</button>
+<button onclick="location.href='finance.html'">📈 Finance</button>
+
+</div>
+
+</div>
+
+<script type="module" src="../assets/js/admin.js"></script>
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const db = getFirestore(app);
+
+async function checkRole() {
+
+const email = localStorage.getItem("userEmail");
+
+if(!email){
+window.location.href = "login.html";
+}
+
+const userRef = doc(db, "users", email);
+const snap = await getDoc(userRef);
+
+if(!snap.exists()){
+alert("User not found");
+window.location.href = "login.html";
+}
+
+const user = snap.data();
+
+// ROLE CONTROL
+if(user.role === "super_admin"){
+console.log("Full access granted");
+}
+
+else if(user.role === "finance"){
+window.location.href = "finance-dashboard.html";
+}
+
+else if(user.role === "member"){
+window.location.href = "member-dashboard.html";
+}
+
+else {
+alert("Access denied");
+window.location.href = "login.html";
+}
+
+}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+checkRole();
+</body>
+
+</html>

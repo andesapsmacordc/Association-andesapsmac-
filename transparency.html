@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transparence | ANDESAPS-MAC</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+
+
+<h2>ANDESAPS-MAC</h2>
+
+</div>
+
+<nav>
+
+<a href="index.html">Accueil</a>
+
+<a href="governance.html">Gouvernance</a>
+
+<a href="transparency.html" class="active">Transparence</a>
+
+<a href="members.html">Membres</a>
+
+<a href="donation.html">Donations</a>
+
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Transparence & Redevabilité</h1>
+
+<p>
+
+La confiance est le fondement de notre organisation.
+
+</p>
+
+</section>
+
+<section class="container">
+
+<h2>Indicateurs de Transparence</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h1 id="totalMembers">0</h1>
+
+<p>Membres enregistrés</p>
+
+</div>
+
+<div class="card">
+
+<h1 id="totalDonations">0 FC</h1>
+
+<p>Montant total des donations</p>
+
+</div>
+
+<div class="card">
+
+<h1>100</h1>
+
+<p>Projets Stratégiques</p>
+
+</div>
+
+<div class="card">
+
+<h1>100%</h1>
+
+<p>Engagement Transparence</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>Registre Public des Membres</h2>
+
+<div id="memberList" class="grid">
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>Registre Public des Donations</h2>
+
+<div id="donationList" class="grid">
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>Rapports Financiers</h2>
+
+<div class="grid">
+
+<div class="card">
+
+📄 Rapport Annuel
+
+</div>
+
+<div class="card">
+
+📄 Rapport Semestriel
+
+</div>
+
+<div class="card">
+
+📄 Rapport des Projets
+
+</div>
+
+<div class="card">
+
+📄 Audit Financier
+
+</div>
+
+</div>
+
+</section>
+
+<section class="container">
+
+<h2>Nos Engagements</h2>
+
+<div class="grid">
+
+<div class="card">
+
+✅ Gestion Responsable
+
+</div>
+
+<div class="card">
+
+✅ Tolérance Zéro contre la Corruption
+
+</div>
+
+<div class="card">
+
+✅ Audit Permanent
+
+</div>
+
+<div class="card">
+
+✅ Rapports Publics
+
+</div>
+
+<div class="card">
+
+✅ Respect des Donateurs
+
+</div>
+
+<div class="card">
+
+✅ Bonne Gouvernance
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 ANDESAPS-MAC
+
+Tous droits réservés.
+<div class="lang-switch">
+
+<button onclick="setLang('fr')">FR</button>
+<button onclick="setLang('sw')">SW</button>
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('ar')">AR</button>
+<button onclick="setLang('ur')">UR</button>
+
+</div>
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+<script src="i18n.js"></script>
+</html>

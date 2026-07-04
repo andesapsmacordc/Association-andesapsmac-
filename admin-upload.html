@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Upload Documents - ANDESAPS-MAC</title>
+</head>
+<body>
+
+<h2>Upload Document OFFICIEL</h2>
+
+<input type="text" id="title" placeholder="Titre du document"><br><br>
+<input type="file" id="file"><br><br>
+
+<button onclick="uploadFile()">Uploader</button>
+
+<p id="status"></p>
+
+<script type="module" src="auth-guard.js"></script>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHORA4lLwHGF4Zd4plINfiplTq0LxnpHc",
+  authDomain: "andesapsmac.firebaseapp.com",
+  projectId: "andesapsmac",
+  storageBucket: "andesapsmac.appspot.com",
+  messagingSenderId: "67236035585",
+  appId: "1:67236035585:web:1fadf1181eb38a970d1400"
+};
+
+const app = initializeApp(firebaseConfig);
+const storage = getStorage(app);
+const db = getFirestore(app);
+
+window.uploadFile = async function () {
+
+    let title = document.getElementById("title").value;
+    let file = document.getElementById("file").files[0];
+
+    if(!title || !file){
+        alert("Remplir tous les champs");
+        return;
+    }
+
+    document.getElementById("status").innerText = "Uploading...";
+
+    const storageRef = ref(storage, "documents/" + file.name);
+
+    await uploadBytes(storageRef, file);
+
+    const url = await getDownloadURL(storageRef);
+
+    await addDoc(collection(db, "documents"), {
+        title: title,
+        fileUrl: url
+    });
+
+    document.getElementById("status").innerText = "Upload réussi!";
+};
+</script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+</body>
+</html>

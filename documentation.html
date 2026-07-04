@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation Officielle - ANDESAPS-MAC</title>
+
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#eef2f3;
+}
+
+header{
+    background: linear-gradient(90deg, green, white, blue);
+    padding:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+nav{
+    background:#111;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+
+.container{
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-left:6px solid green;
+    border-radius:8px;
+}
+
+a.btn{
+    display:inline-block;
+    padding:8px 12px;
+    background:green;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+📚 DOCUMENTATION OFFICIELLE ANDESAPS-MAC
+</header>
+
+<nav>
+<a href="index.html">Accueil</a>
+<a href="apropos.html">À propos</a>
+<a href="documentation.html">Documentation</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+<h2>📡 Documents Officiels (LIVE)</h2>
+<div id="docs"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHORA4lLwHGF4Zd4plINfiplTq0LxnpHc",
+  authDomain: "andesapsmac.firebaseapp.com",
+  projectId: "andesapsmac",
+  storageBucket: "andesapsmac.appspot.com",
+  messagingSenderId: "67236035585",
+  appId: "1:67236035585:web:1fadf1181eb38a970d1400"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadDocs() {
+
+    const querySnapshot = await getDocs(collection(db, "documents"));
+
+    let html = "";
+
+    querySnapshot.forEach((doc) => {
+        let data = doc.data();
+
+        html += `
+        <div style="background:white;padding:10px;margin:10px;border-left:5px solid green;">
+            <h3>${data.title}</h3>
+            <a href="${data.fileUrl}" target="_blank">📥 Télécharger</a>
+        </div>
+        `;
+    });
+
+    document.getElementById("docs").innerHTML = html;
+}
+
+loadDocs();
+</script>
+    <div class="card">
+        <h3>📘 Statuts Officiels</h3>
+        <p>Document juridique principal de l’association</p>
+        <a class="btn" href="documents/statuts.pdf">Télécharger</a>
+    </div>
+
+    <div class="card">
+        <h3>📗 Règlement Intérieur</h3>
+        <p>Organisation interne et discipline</p>
+        <a class="btn" href="documents/reglement.pdf">Télécharger</a>
+    </div>
+
+    <div class="card">
+        <h3>💰 Politique Financière</h3>
+        <p>Gestion des finances et transparence</p>
+        <a class="btn" href="documents/finance.pdf">Télécharger</a>
+    </div>
+
+    <div class="card">
+        <h3>👥 Ressources Humaines</h3>
+        <p>Gestion du personnel et volontaires</p>
+        <a class="btn" href="documents/rh.pdf">Télécharger</a>
+    </div>
+
+    <div class="card">
+        <h3>🌍 Plan Stratégique 2026-2035</h3>
+        <p>Vision de développement de l’association</p>
+        <a class="btn" href="documents/plan.pdf">Télécharger</a>
+    </div>
+
+    <div class="card">
+        <h3>🚀 Vision 2050</h3>
+        <p>Avenir à long terme de ANDESAPS-MAC</p>
+        <a class="btn" href="documents/vision.pdf">Télécharger</a>
+    </div>
+
+</div>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+</html>

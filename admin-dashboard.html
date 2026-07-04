@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard - ANDESAPS-MAC</title>
+<style>
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f4f4f4;
+}
+
+.header{
+    background:green;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+    padding:10px;
+    background:#111;
+}
+.menu a{
+    color:white;
+    text-decoration:none;
+    padding:8px;
+}
+
+.card{
+    background:white;
+    margin:10px;
+    padding:15px;
+    border-left:5px solid green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🏛️ ANDESAPS-MAC ADMIN PANEL
+</div>
+
+<div class="menu">
+<a href="admin-upload.html">📤 Upload Docs</a>
+<a href="documentation.html">📚 Documents</a>
+<a href="login.html">🔐 Logout</a>
+</div>
+
+<div class="card">
+<h3>📊 Statistiques</h3>
+<p>Bienvenue dans le système officiel ANDESAPS-MAC</p>
+</div>
+
+<div class="card">
+<h3>📢 Actions rapides</h3>
+<ul>
+<li>Upload nouveaux documents</li>
+<li>Gérer les membres</li>
+<li>Publier actualités</li>
+</ul>
+</div>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHORA4lLwHGF4Zd4plINfiplTq0LxnpHc",
+  authDomain: "andesapsmac.firebaseapp.com",
+  projectId: "andesapsmac",
+  storageBucket: "andesapsmac.appspot.com",
+  messagingSenderId: "67236035585",
+  appId: "1:67236035585:web:1fadf1181eb38a970d1400"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 🔔 LIVE DONATION NOTIFICATIONS
+onSnapshot(collection(db, "donations"), (snapshot) => {
+
+    snapshot.docChanges().forEach((change) => {
+
+        if (change.type === "added") {
+
+            let data = change.doc.data();
+
+showNotification("💰 New Donation: " + data.name + " - " + data.amount + " USD");
+
+            console.log("NEW DONATION RECEIVED:", data);
+        }
+    });
+});
+function showNotification(text){
+    let box = document.createElement("div");
+
+    box.innerHTML = text;
+    box.style.position = "fixed";
+    box.style.top = "10px";
+    box.style.right = "10px";
+    box.style.background = "green";
+    box.style.color = "white";
+    box.style.padding = "10px";
+    box.style.zIndex = "9999";
+
+    document.body.appendChild(box);
+
+    setTimeout(() => {
+        box.remove();
+    }, 4000);
+}
+<script type="module" src="auth-guard.js"></script>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | ANDESAPS-MAC</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+}
+
+.dashboard{
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card h2{
+    color:#0b6b3a;
+}
+
+table{
+    width:100%;
+    margin-top:30px;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+th{
+    background:#0b6b3a;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>Admin Dashboard - ANDESAPS-MAC</h1>
+
+<!-- STATS -->
+<div class="cards">
+
+<div class="card">
+<h2 id="totalDonations">0</h2>
+<p>Total Donations</p>
+</div>
+
+<div class="card">
+<h2 id="totalAmount">$0</h2>
+<p>Total Amount</p>
+</div>
+
+<div class="card">
+<h2 id="pending">0</h2>
+<p>Pending</p>
+</div>
+
+<div class="card">
+<h2 id="paid">0</h2>
+<p>Paid</p>
+</div>
+
+</div>
+
+<!-- DONATIONS TABLE -->
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Amount</th>
+<th>Project</th>
+<th>Status</th>
+<th>Reference</th>
+</tr>
+</thead>
+
+<tbody id="donationsTable">
+</tbody>
+
+</table>
+
+</div>
+<script src="auth.js"></script>
+
+<script>
+
+const token = checkAuth();
+
+// FETCH ADMIN DATA SECURELY
+fetch("http://localhost:5000/api/admin/dashboard", {
+    headers: {
+        "Authorization": "Bearer " + token
+    }
+})
+.then(res => res.json())
+.then(data => {
+    console.log("Admin data:", data);
+})
+.catch(err => {
+    console.error(err);
+});
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js"></script>
+
+<script>
+// Firebase config (utajaza yako halisi)
+const firebaseConfig = {
+    apiKey: "YOUR_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT"
+};
+
+// init
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// LIVE LISTENER
+db.collection("donations").onSnapshot(snapshot => {
+
+    let total = 0;
+    let pending = 0;
+    let paid = 0;
+
+    const table = document.getElementById("donationsTable");
+    table.innerHTML = "";
+
+    snapshot.forEach(doc => {
+
+        const d = doc.data();
+
+        total += 1;
+
+        if(d.status === "PENDING") pending++;
+        if(d.status === "SUCCESS") paid++;
+
+        table.innerHTML += `
+        <tr>
+            <td>${d.name}</td>
+            <td>${d.email}</td>
+            <td>${d.amount}</td>
+            <td>${d.project}</td>
+            <td>${d.status}</td>
+            <td>${d.reference}</td>
+        </tr>
+        `;
+    });
+
+    document.getElementById("totalDonations").innerText = total;
+    document.getElementById("pending").innerText = pending;
+    document.getElementById("paid").innerText = paid;
+
+});
+</script>
+
+</body>
+</html>
+app.get("/api/admin/dashboard", authMiddleware, (req, res) => {
+    res.json({
+        message: "Welcome Admin",
+        user: req.user
+    });
+});
+const firebaseConfig = {
+    apiKey: "YOUR_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// ==============================
+// REAL TIME DASHBOARD LISTENER
+// ==============================
+db.collection("donations").onSnapshot(snapshot => {
+
+    let totalDonations = 0;
+    let totalAmount = 0;
+    let pending = 0;
+    let paid = 0;
+
+    const table = document.getElementById("donationsTable");
+    table.innerHTML = "";
+
+    snapshot.forEach(doc => {
+
+        const d = doc.data();
+
+        totalDonations++;
+
+        totalAmount += Number(d.amount || 0);
+
+        if(d.status === "PENDING") pending++;
+        if(d.status === "SUCCESS") paid++;
+
+        table.innerHTML += `
+            <tr>
+                <td>${d.name}</td>
+                <td>${d.email}</td>
+                <td>${d.amount}</td>
+                <td>${d.project || "-"}</td>
+                <td>${d.status}</td>
+                <td>${d.reference}</td>
+            </tr>
+        `;
+    });
+
+    // UPDATE STATS LIVE
+    document.getElementById("totalDonations").innerText = totalDonations;
+    document.getElementById("totalAmount").innerText = "$" + totalAmount;
+    document.getElementById("pending").innerText = pending;
+    document.getElementById("paid").innerText = paid;
+
+})
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANDESAPS-MAC | Administration</title><link rel="stylesheet" href="style.css"><style>
+body{
+margin:0;
+padding:0;
+background:#f4f4f4;
+font-family:Arial,sans-serif;
+}
+
+.login-box{
+width:350px;
+margin:80px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+text-align:center;
+}
+
+.login-box img{
+width:100px;
+margin-bottom:15px;
+}
+
+.login-box h2{
+color:#006400;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:12px;
+background:#0b7a2a;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+button:hover{
+background:#07591f;
+}
+</style></head><body><div class="login-box"><img src="assets/logo.png" alt="Logo"><h2>Administration</h2><p>Connexion sécurisée</p><input type="email" id="email" placeholder="Adresse Email"><input type="password" id="password" placeholder="Mot de passe"><button onclick="login()">
+Se connecter
+</button><p id="message"></p></div><script>
+function login(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(email==="admin@andesapsmac.org" && password==="Admin2026"){
+
+window.location.href="dashboard.html";
+
+}else{
+
+document.getElementById("message").innerHTML="Email ou mot de passe incorrect.";
+
+}
+
+}
+</script>
+<script type="module" src="./admin-members.js"></script>
+<h2>Liste des Membres</h2><table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>N° Carte</th>
+      <th>Nom Complet</th>
+      <th>Fonction</th>
+      <th>Province</th>
+      <th>Statut</th>
+    </tr>
+  </thead>  <tbody id="membersTable">  </tbody></table>
+  <h2>Liste des Membres</h2><table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>N° Carte</th>
+      <th>Nom Complet</th>
+      <th>Fonction</th>
+      <th>Province</th>
+      <th>Statut</th>
+    </tr>
+  </thead>  <tbody id="membersTable">  </tbody></table>
+</body>
+</html>

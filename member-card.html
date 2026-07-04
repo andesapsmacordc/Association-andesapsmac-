@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Member Card - ANDESAPS-MAC</title>
+<style>
+body{
+    font-family: Arial;
+    background:#eee;
+    text-align:center;
+}
+
+.card{
+    width:350px;
+    margin:auto;
+    margin-top:30px;
+    background:linear-gradient(135deg, green, white, blue);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px gray;
+}
+
+.photo{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:white;
+    margin:auto;
+}
+
+h2,h3,p{
+    margin:5px;
+}
+
+.btn{
+    margin-top:10px;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🪪 Carte de Membre ANDESAPS-MAC</h2>
+
+<input type="text" id="name" placeholder="Nom complet"><br><br>
+<input type="text" id="role" placeholder="Fonction (Président, etc)"><br><br>
+<input type="text" id="idnum" placeholder="ID membre"><br><br>
+
+<button class="btn" onclick="generate()">Générer Carte</button>
+
+<div class="card" id="card" style="display:none;">
+    <div class="photo"></div>
+    <h2 id="cname"></h2>
+    <h3 id="crole"></h3>
+    <p>ID: <span id="cid"></span></p>
+    <p>ANDESAPS-MAC</p>
+</div>
+
+<script>
+function generate(){
+    document.getElementById("card").style.display="block";
+
+    document.getElementById("cname").innerText =
+    document.getElementById("name").value;
+
+    document.getElementById("crole").innerText =
+    document.getElementById("role").value;
+
+    document.getElementById("cid").innerText =
+    document.getElementById("idnum").value;
+}
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+await addDoc(collection(db, "members"), {
+    name: name,
+    role: role,
+    id: idnum,
+    date: new Date()
+});
+</script>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+</body>
+</html>

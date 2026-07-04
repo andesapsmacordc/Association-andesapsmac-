@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Actualités - ANDESAPS-MAC</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+background:#f4f6f9;
+}
+
+header{
+background:#0b5e2b;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.news-container{
+padding:30px;
+max-width:1000px;
+margin:auto;
+}
+
+.news-card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.news-card h2{
+color:#0b5e2b;
+}
+
+.date{
+color:gray;
+font-size:14px;
+}
+
+footer{
+background:#0b5e2b;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Actualités ANDESAPS-MAC</h1>
+
+<p>Informations, projets et activités</p>
+
+</header>
+
+<div class="news-container">
+
+<div class="news-card">
+
+<h2>Lancement Officiel de l'ANDESAPS-MAC</h2>
+
+<p class="date">2026</p>
+
+<p>
+L'Association poursuit son engagement pour le développement
+économique, social, éducatif, agricole et humanitaire
+en République Démocratique du Congo.
+</p>
+
+</div>
+
+<div class="news-card">
+
+<h2>Programme Agriculture Durable</h2>
+
+<p class="date">Projet Prioritaire</p>
+
+<p>
+Promotion de l'agriculture moderne,
+des coopératives agricoles et de la sécurité alimentaire.
+</p>
+
+</div>
+
+<div class="news-card">
+
+<h2>Formation Professionnelle des Jeunes</h2>
+
+<p class="date">Programme Permanent</p>
+
+<p>
+Développement des compétences professionnelles,
+de l'entrepreneuriat et de l'autonomisation économique.
+</p>
+
+</div>
+
+<div class="news-card">
+
+<h2>Promotion de la Paix</h2>
+
+<p class="date">Mission Permanente</p>
+
+<p>
+Renforcement de la cohésion sociale,
+de la solidarité et du vivre-ensemble.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>ANDESAPS-MAC</p>
+
+<p>Travail • Solidarité • Développement • Paix</p>
+
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Actualités - ANDESAPS-MAC</title>
+</head>
+<body>
+
+<h2>📢 Publier une Actualité</h2>
+
+<input type="text" id="title" placeholder="Titre"><br><br>
+<textarea id="content" placeholder="Contenu"></textarea><br><br>
+
+<button onclick="postNews()">Publier</button>
+
+<h3>📰 News</h3>
+<div id="newsList"></div>
+
+<script type="module" src="auth-guard.js"></script>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDHORA4lLwHGF4Zd4plINfiplTq0LxnpHc",
+  authDomain: "andesapsmac.firebaseapp.com",
+  projectId: "andesapsmac",
+  storageBucket: "andesapsmac.appspot.com",
+  messagingSenderId: "67236035585",
+  appId: "1:67236035585:web:1fadf1181eb38a970d1400"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// POST NEWS
+window.postNews = async function(){
+
+  let title = document.getElementById("title").value;
+  let content = document.getElementById("content").value;
+
+  await addDoc(collection(db, "news"), {
+    title: title,
+    content: content,
+    date: new Date()
+  });
+
+  alert("News publiée !");
+  loadNews();
+}
+
+// LOAD NEWS
+async function loadNews(){
+  let snap = await getDocs(collection(db, "news"));
+  let html = "";
+
+  snap.forEach(doc => {
+    let d = doc.data();
+
+    html += `
+    <div style="border-left:4px solid green;margin:10px;padding:10px;background:#f9f9f9">
+      <h3>${d.title}</h3>
+      <p>${d.content}</p>
+    </div>
+    `;
+  });
+
+  document.getElementById("newsList").innerHTML = html;
+}
+
+loadNews();
+</script>
+<script src="i18n.js"></script>
+<a href="https://wa.me/243975143108?text=Bonjour%20ANDESAPS-MAC%2C%20je%20viens%20du%20site%20officiel"
+target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:green;
+color:white;
+padding:15px;
+border-radius:50px;
+text-decoration:none;
+z-index:9999;
+">
+💬 WhatsApp
+</a>
+<script>
+function track(page){
+    fetch("https://yourserver.com/track", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            page: page,
+            time: new Date()
+        })
+    });
+}
+
+track(window.location.pathname);
+</script>
+</body>
+</html>

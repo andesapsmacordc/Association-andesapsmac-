@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ANDESAPS-MAC | Galerie</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    background:#fd7e14;
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+}
+
+/* NAV */
+nav{
+    background:white;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav a{
+    margin:10px;
+    text-decoration:none;
+    color:#fd7e14;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    padding:30px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+/* IMAGE CARD */
+.img-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.img-card:hover{
+    transform:scale(1.03);
+}
+
+.img-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.caption{
+    padding:10px;
+    text-align:center;
+}
+
+h2{
+    color:#fd7e14;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Galerie des Activités</h1>
+<p>ANDESAPS-MAC — Images des projets et actions communautaires</p>
+</header>
+
+<nav>
+<a href="index.html">Accueil</a>
+<a href="about.html">À propos</a>
+<a href="projects.html">Projets</a>
+<a href="services.html">Services</a>
+<a href="gallery.html">Galerie</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+
+<h2>Nos Activités sur le Terrain</h2>
+
+<div class="grid">
+<!-- IMAGE 1 -->
+<div class="img-card">
+    <img src="https://via.placeholder.com/400x300" alt="Project Agriculture">
+    <div class="caption">Projet Agricole - Formation des agriculteurs</div>
+</div>
+
+<!-- IMAGE 2 -->
+<div class="img-card">
+    <img src="https://via.placeholder.com/400x300" alt="Education">
+    <div class="caption">Programme d'éducation et alphabétisation</div>
+</div>
+
+<!-- IMAGE 3 -->
+<div class="img-card">
+    <img src="https://via.placeholder.com/400x300" alt="Health">
+    <div class="caption">Sensibilisation sanitaire communautaire</div>
+</div>
+
+<!-- IMAGE 4 -->
+<div class="img-card">
+    <img src="https://via.placeholder.com/400x300" alt="Peace">
+    <div class="caption">Activités de paix et cohésion sociale</div>
+</div>
+
+<!-- IMAGE 5 -->
+<div class="img-card">
+    <img src="https://via.placeholder.com/400x300" alt="Youth">
+    <div class="caption">Formation des jeunes entrepreneurs</div>
+</div>
+
+<!-- IMAGE 6 -->
+<div class="img-card">
+    <img src="https://via.placeholder.com/400x300" alt="Environment">
+    <div class="caption">Protection de l’environnement et reboisement</div>
+</div>
+
+</div> <!-- END GRID -->
+
+<!-- IMPACT SECTION -->
+<div style="margin-top:50px; text-align:center;">
+
+<h2>Notre Impact</h2>
+
+<p>
+ANDESAPS-MAC transforme les communautés à travers des actions concrètes et durables.
+</p>
+
+</div>
+
+<div class="grid" style="margin-top:20px;">
+
+<div class="card">
+<h3>📸 Projets Documentés</h3>
+<h2>+50</h2>
+</div>
+
+<div class="card">
+<h3>🌍 Communautés</h3>
+<h2>+10</h2>
+</div>
+
+<div class="card">
+<h3>🤝 Bénéficiaires</h3>
+<h2>+5,000</h2>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="margin-top:50px; background:#111; color:white; padding:30px; text-align:center;">
+
+<h3>ANDESAPS-MAC</h3>
+
+<p>
+Association pour le Développement Économique, Social, Éducatif et Humanitaire
+</p>
+
+<p>
+« Ensemble, nous développons les communautés et servons l’humanité »
+</p>
+
+<p>© 2026 Tous droits réservés</p>
+
+</footer>
+
+</body>
+</html>
